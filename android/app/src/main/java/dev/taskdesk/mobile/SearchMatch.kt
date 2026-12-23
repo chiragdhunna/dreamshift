@@ -166,7 +166,7 @@ object SearchMatch {
             var i = m.text.indexOf(w)
             while (i >= 0) {
                 found.add(Hit(m.from[i], m.to[i + w.length - 1]))
-                i = m.text.indexOf(w, i + w.length)
+                i = m.text.indexOf(w, i + 1)
             }
         }
         found.sortWith(compareBy<Hit> { it.start }.thenBy { it.end })
