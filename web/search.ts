@@ -158,7 +158,7 @@ export function highlight(text: string, query: string | readonly string[]): Rang
   const found: Range[] = [];
   for (const w of t) {
     if (!w) continue;
-    for (let i = m.text.indexOf(w); i >= 0; i = m.text.indexOf(w, i + w.length)) found.push([m.from[i]!, m.to[i + w.length - 1]!]);
+    for (let i = m.text.indexOf(w); i >= 0; i = m.text.indexOf(w, i + 1)) found.push([m.from[i]!, m.to[i + w.length - 1]!]);
   }
   found.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
   const out: Range[] = [];
