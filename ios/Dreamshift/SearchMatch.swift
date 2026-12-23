@@ -191,7 +191,7 @@ enum SearchMatch {
             var at = index(of: w, in: m.text)
             while let i = at {
                 found.append(m.from[i]..<m.to[i + w.count - 1])
-                at = index(of: w, in: m.text, from: i + w.count)
+                at = index(of: w, in: m.text, from: i + 1)
             }
         }
         found.sort { $0.lowerBound != $1.lowerBound ? $0.lowerBound < $1.lowerBound : $0.upperBound < $1.upperBound }
